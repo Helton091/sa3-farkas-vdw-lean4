@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Pure Level-3 Sherali-Adams (SA3) Mirror-Farkas Proofs of Mixed van der Waerden Numbers W(3, 3) = 9 through W(3, 7) = 46"
+  description: >-
+    Kernel-verified Lean 4.36.0 proofs (decide +kernel, default heartbeats, zero sorry,
+    zero native_decide, zero external r_3/tau_3 oracles, standard axioms only) establishing
+    exact values for five consecutive two-colour mixed van der Waerden numbers
+    Green14.W 3 k = w(2; 3, k) (OEIS A007783): W(3, 3) = 9 (zero branching, 1 node, 34 cuts),
+    W(3, 4) = 18 (zero branching, 1 node, 427 cuts), W(3, 5) = 22 (7 nodes / 5 leaves,
+    495 cuts, depth 2), W(3, 6) = 32 (14 nodes / 9 leaves, 1,612 cuts, depth 3 — a
+    1,222x node compression compared with the 17,103-node exhaustive search tree in
+    PALOMAR-2026-12-06-000047), and W(3, 7) = 46 (45 nodes / 26 leaves, 5,865 cuts,
+    depth 6 — a 3,566x node compression compared with the 160,477-node exhaustive search
+    tree in PALOMAR-2026-12-03-000044). Powered by a single reusable bitmask-reduced
+    SparseTree SA3 Farkas + unit-propagation + palindromic mirror-symmetry engine
+    (SA3FarkasEngine.lean, zero engine edits required for W(3, 7) = 46).
+  authors:
+    - name: "Helton091"
+      github: "Helton091"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Helton091"
+      github: "Helton091"
+
+classification:
+  arxiv: ["math.CO", "math.OC", "cs.LO"]
+  msc2020: ["05D10", "11B25", "90C05", "68V15"]
+
+sources:
+  # Strict XOR original-result contract: type: original-proof MUST use relationship: other,
+  # and every additional source MUST use relationship: background or other.
+  - title: "Pure Level-3 Sherali-Adams (SA3) Mirror-Farkas Positivstellensatz Proofs of W(3, 3) = 9, W(3, 4) = 18, W(3, 5) = 22, W(3, 6) = 32, and W(3, 7) = 46 in Lean 4"
+    authors:
+      - "Helton091"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presented in this repository. While the five classical numerical values
+      W(3, 3) = 9, W(3, 4) = 18, W(3, 5) = 22, W(3, 6) = 32, and W(3, 7) = 46 have been
+      known in the combinatorics literature since 1965-1979 (Chvatal 1970; Stevens &
+      Shantaram 1978; Beeler & O'Neil 1979) and W(3, 6) = 32 / W(3, 7) = 46 were previously
+      formalized in Lean 4 via massive exhaustive branching trees (17,103 nodes in
+      PALOMAR-2026-12-06-000047 and 160,477 nodes in PALOMAR-2026-12-03-000044), the proof
+      method here — pure degree-3 Sherali-Adams exact-integer Farkas Positivstellensatz
+      certificates with zero branching for W(3, 3) = 9 and W(3, 4) = 18, 14-node compression
+      for W(3, 6) = 32 (1,222x fewer nodes), and 45-node compression for W(3, 7) = 46
+      (3,566x fewer nodes) — is original and first presented here.
+  - title: "Some unknown van der Waerden numbers"
+    authors:
+      - "Vasek Chvatal"
+    type: "paper"
+    location: "Combinatorial Structures and their Applications (Gordon and Breach, 1970), 31-33"
+    relationship: "background"
+  - title: "Some new van der Waerden numbers"
+    authors:
+      - "Michael D. Beeler"
+      - "Patrick E. O'Neil"
+    id: "https://doi.org/10.1016/0012-365X(79)90090-6"
+    type: "paper"
+    location: "Discrete Mathematics 28 (1979), 135-146"
+    relationship: "background"
+  - title: "A hierarchy of relaxations between the continuous and convex hull representations for zero-one programming problems"
+    authors:
+      - "Hanif D. Sherali"
+      - "Warren P. Adams"
+    id: "https://doi.org/10.1137/0403036"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics 3 (1990), 411-430"
+    relationship: "background"
+  - title: "On the van der Waerden numbers w(2; 3, t)"
+    authors:
+      - "Tanbir Ahmed"
+      - "Oliver Kullmann"
+      - "Hunter Snevily"
+    id: "https://arxiv.org/abs/1102.5433"
+    type: "paper"
+    location: "Discrete Applied Mathematics 174 (2014), 27-51"
+    relationship: "background"
+  - title: "OEIS Sequence A007783: Mixed Van der Waerden numbers w(n, 3; 2)"
+    id: "https://oeis.org/A007783"
+    type: "other"
+    location: "https://oeis.org/A007783"
+    relationship: "background"
+  - title: "100 Open Problems (Problem 14)"
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.14"
+    type: "other"
+    location: "Problem 14"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean"
+    relationship: "adapts"
+    note: >-
+      Definitions of Set.IsAPOfLengthWith, Set.IsAPOfLength,
+      Green14.mixedMonoAPGuaranteeSet, and Green14.W match this Apache-2.0 specification.
+  - id: "PALOMAR-2026-12-06-000047"
+    relationship: "other"
+    note: >-
+      Prior Lean 4 formalization of Green14.W 3 6 = 32 by Kevin Buehler using a
+      17,103-node exhaustive branching search tree; this repository achieves the same
+      exact theorem in 14 nodes (9 leaves, depth 3, 1,222x fewer nodes) using pure
+      degree-3 Sherali-Adams Farkas Positivstellensatz certificates.
+  - id: "PALOMAR-2026-12-03-000044"
+    relationship: "other"
+    note: >-
+      Prior Lean 4 formalization of Green14.W 3 7 = 46 by Kevin Buehler using a
+      160,477-node exhaustive branching search tree; this repository achieves the same
+      exact theorem in 45 nodes (26 leaves = 25 Farkas + 1 UCP, depth 6, 3,566x fewer
+      nodes) with zero engine edits and zero external oracles.
+  - id: "https://github.com/Helton091/mixed-vdw-w3k-lean4"
+    relationship: "other"
+    note: "Companion repository containing certified world-record lower bounds W(3, 46..50)."
+  - id: "https://github.com/Helton091/vdw-relaxation-barriers-lean4"
+    relationship: "other"
+    note: >-
+      Companion repository proving why Level-2 Sherali-Adams + Lasserre-1 PSD cannot
+      refute finite W(3, k) instances (T2, T2-EXT), motivating the Level-3 SA3 breakthrough here.
+
+status:
+  scope: >-
+    For comparator.json, unconditionally proves Green14.W 3 3 = 9, Green14.W 3 4 = 18,
+    Green14.W 3 5 = 22, Green14.W 3 6 = 32, and Green14.W 3 7 = 46 under the canonical
+    Green14.W definition via pure-kernel SA3 Farkas upper-bound certificates paired with
+    bitmask lower-bound witnesses (no Hales-Jewett needed because the SA3 upper bound
+    supplies nonemptiness). All 27 engine/certificate/W37 theorems plus 5 Palomar Solution
+    exports (32 audited declarations) are verified in Lean 4.36.0 with default heartbeats
+    and standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Google Gemini (Antigravity)"]
+      framework: "Antigravity multi-agent research workflow"
+      tool_setup: >-
+        Exact-integer reweighted-L1 Sherali-Adams (SA3) Farkas dual certificate extraction
+        with mirror-pair symmetry splitting (Python/LP), deterministic Lean 4 modular per-leaf
+        certificate emission, and Lean 4.36.0 + Mathlib (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+        kernel verification (decide +kernel, zero native_decide, default heartbeats).
+      cost:
+        hardware: "Local workstation (multi-core CPU)"
+      prompting_notes: "Human-directed research campaign with multi-agent certificate discovery, engine formalization, and Stage-2 non-author faithfulness audit."
+  notes: >-
+    Certificate search and Lean 4 formalization were conducted under human direction
+    with AI agent assistance; every theorem is unconditionally verified by the Lean 4.36.0
+    kernel using only the three standard axioms.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Passed Stage-2 non-author natural-language to Lean 4 faithfulness audit, 18-pattern
+    static forbidden-construct guard (0 hits), Palomar module-header and LF/UTF-8 checks,
+    and full #print axioms audit across all 32 exported declarations (27 engine/certificate/W37
+    theorems + 5 Green14 Solution exports).
+
+alignment:
+  namespace: "Green14"
+  statements:
+    - source: "W(3, 3) = 9 (0-branching pure SA3 Farkas, 1 node, 34 cuts)"
+      lean: "Green14.W_3_3_eq_9"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W; witness mask 0x33 on M = 8."
+    - source: "W(3, 4) = 18 (0-branching pure SA3 Farkas, 1 node, 427 cuts)"
+      lean: "Green14.W_3_4_eq_18"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W; witness mask 0x2c58 on M = 17."
+    - source: "W(3, 5) = 22 (7-node / 5-leaf mirror-SA3 Farkas, 495 cuts)"
+      lean: "Green14.W_3_5_eq_22"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W; witness mask 0xa6163 on M = 21."
+    - source: "W(3, 6) = 32 (14-node / 9-leaf mirror-SA3 Farkas, 1,612 cuts)"
+      lean: "Green14.W_3_6_eq_32"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W; 1,222x fewer nodes than PALOMAR-2026-12-06-000047."
+    - source: "W(3, 7) = 46 (45-node / 26-leaf mirror-SA3 Farkas, 5,865 cuts)"
+      lean: "Green14.W_3_7_eq_46"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W; witness mask 0x10241881a140 on M = 45 (|R|=11); 3,566x fewer nodes than PALOMAR-2026-12-03-000044."
+
+acknowledgements: >-
+  Definitions of Set.IsAPOfLengthWith, Set.IsAPOfLength, Green14.mixedMonoAPGuaranteeSet,
+  and Green14.W follow google-deepmind/formal-conjectures (Apache-2.0); Lean 4 and
+  Mathlib4 communities.

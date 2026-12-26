@@ -1,0 +1,29 @@
+name = "sa3_farkas_vdw"
+defaultTargets = ["Challenge", "Solution", "SA3FarkasEngine", "SA3FarkasCert", "SA3FarkasW37", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "SA3FarkasEngine"
+
+[[lean_lib]]
+name = "SA3FarkasCert"
+
+[[lean_lib]]
+name = "SA3FarkasW37"
+
+[[lean_lib]]
+name = "VerifyAxioms"
